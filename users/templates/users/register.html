@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Register | KindConnect{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+
+                <!-- Heading -->
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold text-primary mb-1">Create your KindConnect account</h3>
+                    <p class="text-muted small mb-0">
+                        Join as a Volunteer or NGO and start making an impact
+                    </p>
+                </div>
+
+                <!-- Flash Messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show small" role="alert">
+                            {{ message }}
+                            <button class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="post" enctype="multipart/form-data" novalidate>
+                    {% csrf_token %}
+                    {{ form.non_field_errors }}
+
+                    <!-- Username -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Username</label>
+                        {{ form.username }}
+                        {% for error in form.username.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email</label>
+                        {{ form.email }}
+                        {% for error in form.email.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Password</label>
+                        {{ form.password1 }}
+                        {% for error in form.password1.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Confirm Password</label>
+                        {{ form.password2 }}
+                        {% for error in form.password2.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- User Type -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">I am registering as</label>
+                        {{ form.user_type }}
+                        {% for error in form.user_type.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- NGO Fields -->
+                    <div id="ngo-fields" class="border rounded-3 p-3 mb-4 bg-light" style="display:none;">
+                        <h6 class="fw-semibold text-primary mb-3">
+                            NGO Details
+                        </h6>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">NGO Category</label>
+                            {{ form.category }}
+                            {% for error in form.category.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Vision</label>
+                            {{ form.vision }}
+                            {% for error in form.vision.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Mission</label>
+                            {{ form.mission }}
+                            {% for error in form.mission.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-0">
+                            <label class="form-label fw-semibold">NGO Logo</label>
+                            {{ form.logo }}
+                            {% for error in form.logo.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+      
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold rounded-3">
+                        Create Account
+                    </button>
+                </form>
+
+                <!-- Login Link -->
+                <div class="text-center mt-3">
+                    <span class="text-muted small">
+                        Already have an account?
+                        <a href="{% url 'login' %}" class="fw-semibold text-primary">Login</a>
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- JS: Toggle NGO fields + Remove admin -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const userType = document.getElementById("id_user_type");
+
+    // Remove admin option
+    if (userType) {
+        const adminOption = Array.from(userType.options).find(
+            option => option.value.toLowerCase() === "admin"
+        );
+        if (adminOption) adminOption.remove();
+    }
+
+    const ngoFields = document.getElementById("ngo-fields");
+    const category = document.getElementById("id_category");
+    const vision = document.getElementById("id_vision");
+    const mission = document.getElementById("id_mission");
+    const logo = document.getElementById("id_logo");
+
+    function toggleFields() {
+        const isNGO = userType.value === "ngo";
+        ngoFields.style.display = isNGO ? "block" : "none";
+        category.required = vision.required = mission.required = logo.required = isNGO;
+    }
+
+    userType.addEventListener("change", toggleFields);
+    toggleFields();
+});
+</script>
+
+{% endblock %}

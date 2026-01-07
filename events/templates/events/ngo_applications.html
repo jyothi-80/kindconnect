@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Event Applications | KindConnect{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <!-- Event Info Card -->
+    <div class="card shadow-sm mb-3 rounded-4 compact-card">
+        <div class="card-body">
+            <h3 class="text-primary fw-bold mb-2">{{ event.title }}</h3>
+            <p class="small"><strong>Date:</strong> {{ event.date|date:"M d, Y" }}</p>
+            <p class="small"><strong>Location:</strong> {{ event.location }}</p>
+            <p class="small"><strong>Volunteers Needed:</strong> {{ event.volunteers_needed }}</p>
+            <p class="small mb-0"><strong>Description:</strong> {{ event.description }}</p>
+        </div>
+    </div>
+
+    <!-- Volunteer Applications Section -->
+    <h5 class="text-primary mb-3">Volunteer Applications</h5>
+
+    {% if applications %}
+    <div class="row g-3">
+        {% for application in applications %}
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 rounded-4 compact-card">
+
+                <!-- Card Body -->
+                <div class="card-body compact-body d-flex flex-column">
+
+                    <h6 class="text-primary fw-bold mb-1">{{ application.volunteer.username }}</h6>
+
+                    <p class="small mb-1"><strong>Email:</strong> {{ application.volunteer.email }}</p>
+
+                    <p class="small mb-2">
+                        <strong>Status:</strong>
+                        {% if application.status == "Pending" %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% elif application.status == "Accepted" %}
+                            <span class="badge bg-success">Accepted</span>
+                        {% else %}
+                            <span class="badge bg-danger">Rejected</span>
+                        {% endif %}
+                    </p>
+
+                    {% if application.status == "Pending" %}
+                    <!-- Approve / Reject Form -->
+                    <form method="POST" class="mt-auto d-flex gap-1">
+                        {% csrf_token %}
+                        <input type="hidden" name="application_id" value="{{ application.id }}">
+                        <button type="submit" name="action" value="accept" 
+                                class="btn btn-primary btn-sm rounded-3 w-50">
+                            Approve
+                        </button>
+                        <button type="submit" name="action" value="reject" 
+                                class="btn btn-outline-danger btn-sm rounded-3 w-50">
+                            Reject
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center fs-6 py-2 shadow-sm rounded-4">
+        No volunteer applications yet.
+    </div>
+    {% endif %}
+
+</div>
+
+<!-- Compact Styling -->
+<style>
+    .compact-card {
+        padding: 6px !important;
+    }
+
+    .compact-body {
+        padding: 10px !important;
+    }
+
+    .card-body p,
+    .card-body h6,
+    .card-body h5 {
+        margin-bottom: 4px !important;
+    }
+
+    .btn-sm {
+        padding: 4px 6px !important;
+        font-size: 12px !important;
+    }
+
+    .badge {
+        font-size: 11px !important;
+        padding: 4px 6px !important;
+    }
+</style>
+{% endblock %}

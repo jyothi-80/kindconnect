@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Home | KindConnect{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION (IMC STYLE) -->
+<section id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+
+    <!-- Slide 1 -->
+    <div class="carousel-item active position-relative">
+      <div class="hero-img" style="background-image: url('{% static 'images/hero-bg1.jpg' %}');"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="carousel-caption d-flex flex-column justify-content-center align-items-center h-100">
+        <h1 class="hero-title">Connecting Kindness with Need</h1>
+        <p class="hero-text">Together, we can make a real difference for communities in crisis.</p>
+        <a href="{% url 'register' %}" class="btn btn-primary btn-lg px-4">Get Started</a>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-item position-relative">
+      <div class="hero-img" style="background-image: url('{% static 'images/hero-bg2.jpg' %}');"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="carousel-caption d-flex flex-column justify-content-center align-items-center h-100">
+        <h1 class="hero-title">Spread Hope and Support</h1>
+        <p class="hero-text">Your actions today can rebuild lives tomorrow.</p>
+        <a href="{% url 'register' %}" class="btn btn-primary btn-lg px-4">Join Now</a>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="carousel-item position-relative">
+      <div class="hero-img" style="background-image: url('{% static 'images/hero-bg3.jpg' %}');"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="carousel-caption d-flex flex-column justify-content-center align-items-center h-100">
+        <h1 class="hero-title">Make a Real Impact</h1>
+        <p class="hero-text">Every act of kindness strengthens communities.</p>
+        <a href="{% url 'register' %}" class="btn btn-primary btn-lg px-4">Start Today</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</section>
+
+<!-- IMC-STYLE HERO CSS -->
+<style>
+  .hero-img {
+    height: 60vh; /* Updated height */
+    background-size: cover;
+    background-position: center;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.35);
+  }
+
+  .hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+  }
+
+  .hero-text {
+    font-size: 1.2rem;
+    max-width: 500px;
+  }
+
+  .carousel-caption {
+    bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    .hero-title {
+      font-size: 2rem;
+    }
+
+    .hero-img {
+      height: 40vh;
+    }
+  }
+</style>
+
+<!-- VOLUNTEERING OPPORTUNITIES -->
+<section class="py-3 mt-n4">
+  <div class="container">
+    <h2 class="text-center mb-1 fw-bold" style="color:#003f7f;">Volunteering Opportunities</h2>
+    <p class="text-center mb-3 text-muted">
+      Explore causes that matter and help support communities in need.
+    </p>
+    
+    <div class="row g-4 justify-content-center">
+      {% for category in categories %}
+      <div class="col-md-4">
+        <a href="{% url 'category_events' category %}" class="text-decoration-none">
+          <div class="card h-100 p-3">
+            <div class="card-body text-center">
+              <h5 class="card-title text-primary fw-bold">{{ category|title }}</h5>
+              <p class="card-text text-muted small">
+                Browse volunteering activities in the {{ category|title }} sector.
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

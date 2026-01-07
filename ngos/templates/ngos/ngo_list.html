@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container py-5">
+
+  <h2 class="text-center fw-bold mb-1" style="color:#003f7f;">Our Partner NGOs</h2>
+  <p class="text-center text-muted mb-4">
+    Organizations working with commitment, purpose, and heart.
+  </p>
+
+  <div class="row gy-4 justify-content-center">
+
+    {% for ngo in ngos %}
+      <div class="col-md-4">
+
+        <div class="ngo-card card h-100 border-0 shadow-sm rounded-4 p-3">
+
+          {% if ngo.logo %}
+            <div class="ngo-image-wrapper">
+              <img src="{{ ngo.logo.url }}" alt="{{ ngo.name }}">
+            </div>
+          {% endif %}
+
+          <div class="card-body text-center d-flex flex-column">
+
+            <h5 class="fw-semibold text-primary">{{ ngo.name }}</h5>
+
+            <p class="text-muted small flex-grow-1 mt-2">
+              {{ ngo.description|truncatewords:25 }}
+            </p>
+
+            <a href="{% url 'ngo_detail' ngo.id %}" 
+               class="btn btn-primary rounded-pill mt-auto px-4 btn-sm">
+              View Details
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+    {% empty %}
+      <p class="text-center text-muted mt-4">No NGOs found.</p>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+
+<style>
+/* CARD HOVER EFFECT */
+.ngo-card {
+  transition: all 0.3s ease;
+}
+.ngo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* IMAGE SECTION */
+.ngo-image-wrapper {
+  height: 140px;
+  border-radius: 12px;
+  background: #f6f9ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+.ngo-image-wrapper img {
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+/* TEXT + BUTTON SPACING */
+.card-body h5 {
+  font-size: 1.1rem;
+}
+.card-body p {
+  line-height: 1.5;
+}
+
+/* MOBILE TWEAKS */
+@media(max-width:768px){
+  .ngo-image-wrapper {
+    height:120px;
+  }
+}
+</style>
+
+{% endblock %}

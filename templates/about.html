@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}About | KindConnect{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="hero-section position-relative" 
+     style="background: url('{% static 'images/hero_about.jpeg' %}') center/cover no-repeat; height: 420px;">
+    <div class="position-absolute top-0 start-0 w-100 h-100"
+         style="background: rgba(0, 51, 102, 0.55); display:flex; flex-direction:column; justify-content:center; align-items:center; color:white;">
+        <h1 class="fw-bold" style="font-size: 3rem;">About KindConnect</h1>
+        <p class="mt-2" style="font-size: 1.2rem;">Connecting kindness, compassion, and community action</p>
+    </div>
+</div>
+
+<!-- Intro -->
+<div class="container py-5">
+    <div class="row justify-content-center mb-4">
+        <div class="col-lg-8 text-center">
+            <p class="text-muted" style="font-size: 1.1rem; line-height:1.7;">
+                KindConnect empowers volunteers, NGOs, and communities by making social service
+                accessible, transparent, and impactful.  
+                Every act of kindness has the power to inspire change — we simply help connect the dots.
+            </p>
+        </div>
+    </div>
+
+    <!-- Mission & Vision -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h3 class="fw-bold text-primary mb-3">Our Mission</h3>
+                    <p class="text-muted">
+                        To bridge the gap between compassionate individuals and organizations in need,
+                        making volunteering opportunities easy to discover, access, and act upon.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h3 class="fw-bold text-primary mb-3">Our Vision</h3>
+                    <p class="text-muted">
+                        A world where kindness is a shared responsibility — where individuals, NGOs, and
+                        communities come together to support one another and create lasting impact.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Impact Section -->
+    <h3 class="fw-bold text-primary text-center mb-4">Our Impact</h3>
+
+    <div class="row g-4 mb-5 text-center">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 py-4">
+                <h2 class="fw-bold text-primary">500+</h2>
+                <p class="text-muted mb-0">NGOs Supported</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 py-4">
+                <h2 class="fw-bold text-primary">70,000+</h2>
+                <p class="text-muted mb-0">Volunteers Engaged</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 py-4">
+                <h2 class="fw-bold text-primary">Committed</h2>
+                <p class="text-muted mb-0">Transparency & Accountability</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5 d-flex justify-content-center">
+    <div class="card shadow-lg border-0 rounded-4 p-4" style="max-width: 550px; width:100%;">
+
+        <!-- Header (Reduced spacing & IMC Blue) -->
+        <div class="text-center mb-3">
+            <div class="icon-circle mb-1" style="height:50px; width:50px;">
+                <i class="bi bi-calendar-plus text-white fs-5"></i>
+            </div>
+            <h4 class="fw-bold mb-1 text-primary">Create New Event</h4>
+            <p class="text-muted small mb-1">Fill in the event details below</p>
+        </div>
+
+        <!-- Form -->
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-container">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit" class="btn event-btn w-100 mt-3">
+                <i class="bi bi-check2-circle me-2"></i> Publish Event
+            </button>
+        </form>
+    </div>
+</div>
+
+<style>
+/* Card Hover */
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* Icon Circle (IMC Blue) */
+.icon-circle {
+    border-radius: 50%;
+    background: #0055a4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Input Fields */
+label {
+    font-weight: 500;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+input, textarea, select {
+    border-radius: 8px !important;
+    border: 1px solid #ccc !important;
+    padding: 9px !important;
+    font-size: 15px !important;
+}
+input:focus, textarea:focus, select:focus {
+    border-color: #0055a4 !important;
+    box-shadow: 0 0 6px rgba(0,85,164,0.25) !important;
+}
+
+/* Button (IMC Blue) */
+.event-btn {
+    background: #0055a4;
+    padding: 11px;
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+}
+.event-btn:hover {
+    background: #003f7f;
+}
+</style>
+{% endblock %}

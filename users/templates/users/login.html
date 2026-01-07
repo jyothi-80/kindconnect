@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Login | KindConnect{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card border-0 shadow-sm p-4">
+
+                <h3 class="text-center fw-bold text-primary mb-4">KindConnect Login</h3>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-message alert-{{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {{ form.non_field_errors }}
+
+                    <!-- Username -->
+                    <div class="mb-3">
+                        <label for="id_username" class="form-label fw-semibold">Username</label>
+                        {{ form.username }}
+                        {% for error in form.username.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <label for="id_password" class="form-label fw-semibold">Password</label>
+                        {{ form.password }}
+                        {% for error in form.password.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Button -->
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                        Login
+                    </button>
+                </form>
+
+                <div class="text-center mt-3">
+                    <span class="text-muted">Don't have an account?
+                        <a href="{% url 'register' %}" class="text-primary fw-semibold">Register here</a>
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- SweetAlert Script -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const alerts = document.querySelectorAll(".alert-message");
+
+    alerts.forEach(msg => {
+        const text = msg.innerText.trim().toLowerCase();
+
+        // Exact match messages to avoid accidental re-triggering
+        if (text === "your ngo account has been rejected. please contact admin.") {
+            Swal.fire({
+                icon: "error",
+                title: "Access Denied",
+                text: "Your NGO account has been rejected by the admin.",
+                confirmButtonColor: "#d33"
+            });
+            msg.remove(); 
+        }
+
+        else if (text === "your ngo account is pending approval." || 
+                 text === "your ngo account is pending admin approval.") {
+
+            Swal.fire({
+                icon: "warning",
+                title: "Awaiting Approval",
+                text: "Your NGO account is pending admin approval. Please check back later.",
+                confirmButtonColor: "#facc15"
+            });
+            msg.remove();
+        }
+
+        // Any other message remains visible normally.
+    });
+});
+</script>
+
+{% endblock %}

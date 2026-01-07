@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>My Applications</h2>
+
+    {% if applications %}
+        <table class="table table-bordered mt-3">
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>NGO</th>
+                    <th>Date</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Certificate</th>  <!-- ✅ New Column -->
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                    <tr>
+                        <td>{{ app.event.title }}</td>
+                        <td>{{ app.event.ngo.name }}</td>
+                        <td>{{ app.event.date|date:"d M Y" }}</td>
+                        <td>{{ app.event.location }}</td>
+                        <td>
+                            {% if app.status == "Pending" %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            {% elif app.status == "Accepted" %}
+                                <span class="badge bg-success">Accepted</span>
+                            {% else %}
+                                <span class="badge bg-danger">Rejected</span>
+                            {% endif %}
+                        </td>
+                        <td>
+    {% if app.status == "Accepted" and app.event.is_completed %}
+        <a href="{% url 'download_certificate' app.id %}" class="btn btn-sm btn-outline-primary">
+            Download
+        </a>
+    {% else %}
+        <span class="text-muted">Not Available</span>
+    {% endif %}
+</td>
+
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>You have not applied for any events yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

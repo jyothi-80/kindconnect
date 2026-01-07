@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container text-center mt-5">
+    <div class="card p-5 shadow-sm mx-auto" style="max-width:500px;">
+        
+        <i class="bi bi-info-circle text-primary" style="font-size: 3.2rem;"></i>
+        
+        <h3 class="fw-bold mt-3">{{ status_msg }}</h3>
+
+        <p class="text-muted">
+            Event: <strong>{{ event.title }}</strong>
+        </p>
+
+        {% if can_undo %}
+            <a href="{% url 'undo_cancel' application.id %}" class="btn btn-warning px-4 mt-3">
+                Undo Cancel (5 min)
+            </a>
+        {% endif %}
+
+        <a href="{% url 'volunteer_dashboard' %}" class="btn btn-primary mt-3 px-4">
+            Back to Dashboard
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-lg p-4">
+        <h3 class="text-center text-success">Application Status</h3>
+        <p class="text-center mt-3">{{ message }}</p>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'volunteer_dashboard' %}" class="btn btn-primary">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
